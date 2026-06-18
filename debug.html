@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug</title>
+</head>
+<body>
+    <h2>Wizard Defense Debug</h2>
+    <div id="status">Loading...</div>
+    <script>
+        window.onerror = function(msg, url, line) {
+            document.getElementById('status').innerHTML = '<b style="color:red">ERROR:</b> ' + msg + '<br>File: ' + url + '<br>Line: ' + line;
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script>
+        document.getElementById('status').innerHTML = 'Phaser loaded: ' + (typeof Phaser !== 'undefined');
+    </script>
+    <script src="src/utils/MathUtils.js"></script>
+    <script src="src/utils/ColorUtils.js"></script>
+    <script src="src/utils/Storage.js"></script>
+    <script src="src/config.js"></script>
+    <script>
+        document.getElementById('status').innerHTML += '<br>GameConfig: ' + (typeof GameConfig !== 'undefined');
+    </script>
+    <script src="src/systems/GestureTemplates.js"></script>
+    <script src="src/systems/GestureRecognizer.js"></script>
+    <script src="src/systems/GestureOverlay.js"></script>
+    <script src="src/systems/AudioSystem.js"></script>
+    <script src="src/systems/ScoreManager.js"></script>
+    <script src="src/systems/DifficultyManager.js"></script>
+    <script src="src/entities/RobotTypes.js"></script>
+    <script src="src/entities/Robot.js"></script>
+    <script src="src/entities/Wizard.js"></script>
+    <script src="src/entities/ParticleManager.js"></script>
+    <script src="src/ui/Button.js"></script>
+    <script src="src/ui/HUD.js"></script>
+    <script src="src/scenes/BootScene.js"></script>
+    <script src="src/scenes/MenuScene.js"></script>
+    <script src="src/scenes/GameScene.js"></script>
+    <script src="src/scenes/GameOverScene.js"></script>
+    <script>
+        document.getElementById('status').innerHTML += '<br>All scripts loaded';
+    </script>
+    <script src="src/main.js"></script>
+    <script>
+        setTimeout(() => {
+            document.getElementById('status').innerHTML += '<br>Phaser game: ' + (document.querySelector('canvas') ? 'Canvas found' : 'No canvas');
+        }, 1000);
+    </script>
+</body>
+</html>
